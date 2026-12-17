@@ -1,0 +1,829 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>保護猫カフェ こむぎ｜保護猫と、ちいさな家族になろう。</title>
+<meta name="description" content="保護猫カフェ こむぎ（2027年春 東京・谷中オープン予定）。保護猫たちと人が出会えるカフェ。ご来店予約・里親相談はこちらから。">
+<meta property="og:title" content="保護猫カフェ こむぎ｜保護猫と、ちいさな家族になろう。">
+<meta property="og:description" content="保護猫たちと、ゆっくり出会えるカフェ。谷中に2027年春オープン予定。">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#fdf6ea">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='30' fill='%23e09a45'/><g fill='%23fffdf8'><circle cx='32' cy='38' r='11'/><circle cx='18' cy='27' r='6'/><circle cx='27' cy='17' r='6'/><circle cx='38' cy='17' r='6'/><circle cx='47' cy='27' r='6'/></g></svg>">
+<style>
+:root{
+  --bg:#fdf6ea; --paper:#fffdf8; --ink:#4a3423; --ink2:#7a6250; --muted:#a68f7a;
+  --line:#ebd9c2; --orange:#e09a45; --orange-d:#c47b2a; --olive:#83a066; --olive-d:#5e7a49;
+  --pink:#f7ddd2; --cream:#fbf0dc; --shadow:0 22px 40px -28px rgba(74,52,35,.5);
+  --round:"Zen Maru Gothic","Hiragino Maru Gothic ProN","M PLUS Rounded 1c","Yu Gothic",sans-serif;
+  --sans:"Noto Sans JP","Yu Gothic","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+  --max:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0; color:var(--ink); font-family:var(--sans); line-height:1.85; letter-spacing:.02em;
+  background:
+    radial-gradient(rgba(224,154,69,.10) 1.5px, transparent 1.6px) 0 0/26px 26px,
+    var(--bg);
+  -webkit-font-smoothing:antialiased}
+a{color:inherit; text-decoration:none}
+button{font-family:inherit; color:inherit; cursor:pointer}
+ul{margin:0; padding:0; list-style:none}
+img,svg{display:block; max-width:100%}
+:focus-visible{outline:3px solid var(--olive); outline-offset:3px; border-radius:8px}
+.wrap{width:min(100% - 40px, var(--max)); margin-inline:auto}
+.eyebrow{display:inline-flex; align-items:center; gap:8px; margin:0 0 14px; font-size:11px; font-weight:800; letter-spacing:.2em; color:var(--olive-d); background:#eef3e6; padding:6px 14px; border-radius:999px}
+.eyebrow::before{content:"🐾"; font-size:12px; letter-spacing:0}
+.section{padding:90px 0; scroll-margin-top:70px}
+.sec-head{max-width:680px; margin:0 auto 46px; text-align:center}
+.sec-head h2{font-family:var(--round); font-weight:800; font-size:clamp(1.7rem,3.6vw,2.5rem); line-height:1.5; letter-spacing:.04em; margin:0 0 12px}
+.sec-head p{margin:0; color:var(--ink2); font-size:14px}
+.marker{background:linear-gradient(transparent 62%, rgba(242,196,110,.62) 62%); padding:0 3px}
+.reveal{opacity:1}
+html.js .reveal{opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .75s cubic-bezier(.2,.7,.2,1); transition-delay:var(--d,0s)}
+html.js .reveal.in{opacity:1; transform:none}
+
+/* buttons */
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:10px; border-radius:999px; padding:15px 28px; font-family:var(--round); font-size:15px; font-weight:700; letter-spacing:.04em; border:0; transition:transform .18s ease, box-shadow .2s ease, background .2s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn-orange{background:var(--orange); color:#fff; box-shadow:0 5px 0 var(--orange-d), 0 18px 26px -18px rgba(196,123,42,.65)}
+.btn-orange:hover{box-shadow:0 3px 0 var(--orange-d), 0 14px 22px -18px rgba(196,123,42,.65)}
+.btn-line{background:var(--paper); color:var(--ink); border:2px solid var(--line)}
+.btn-line:hover{border-color:var(--orange)}
+.btn-olive{background:var(--olive); color:#fff; box-shadow:0 5px 0 var(--olive-d)}
+.btn-block{width:100%}
+.btn small{font-size:11px; font-family:var(--sans); font-weight:700; background:rgba(0,0,0,.1); border-radius:999px; padding:3px 8px; letter-spacing:0}
+
+/* header */
+.head{position:sticky; top:0; z-index:70; background:rgba(253,246,234,.88); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); transition:box-shadow .2s ease, background .2s ease}
+.head.scrolled{background:rgba(255,253,248,.94); box-shadow:0 1px 0 var(--line)}
+.head-inner{display:flex; align-items:center; justify-content:space-between; gap:14px; padding:12px 0}
+.logo{display:flex; align-items:center; gap:10px}
+.logo-mark{width:44px; height:44px; border-radius:50%; background:var(--orange); display:grid; place-items:center; box-shadow:0 4px 10px -4px rgba(196,123,42,.7)}
+.logo-name{font-family:var(--round); font-weight:800; font-size:18px; line-height:1.15; letter-spacing:.08em}
+.logo-name small{display:block; font-family:var(--sans); font-size:9px; font-weight:700; letter-spacing:.24em; color:var(--muted)}
+.head nav{display:flex; align-items:center; gap:18px}
+.head nav a{font-size:13px; font-weight:700; color:var(--ink2); padding:4px 0}
+.head nav a:hover{color:var(--orange-d)}
+.head .nav-cta{background:var(--orange); color:#fff; padding:9px 18px; border-radius:999px; font-size:12.5px; font-weight:800; box-shadow:0 3px 0 var(--orange-d)}
+.head .nav-cta:hover{color:#fff}
+.menu-btn{display:none; width:42px; height:42px; border-radius:12px; border:1.5px solid var(--line); background:var(--paper); position:relative}
+.menu-btn span{position:absolute; left:11px; right:11px; height:2px; background:var(--ink); border-radius:2px; transition:transform .2s ease, opacity .2s ease}
+.menu-btn span:nth-child(1){top:14px}.menu-btn span:nth-child(2){top:20px}.menu-btn span:nth-child(3){top:26px}
+.menu-btn.open span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.menu-btn.open span:nth-child(2){opacity:0}
+.menu-btn.open span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+/* hero */
+.hero{position:relative; padding:36px 0 62px; overflow:hidden}
+.hero::before{content:""; position:absolute; width:480px; height:480px; border-radius:50%; background:radial-gradient(circle, rgba(247,221,210,.75), rgba(247,221,210,0) 65%); right:-130px; top:-130px; pointer-events:none}
+.hero-grid{position:relative; display:grid; grid-template-columns:1.04fr .96fr; gap:34px; align-items:center}
+.hero h1{font-family:var(--round); font-weight:800; font-size:clamp(1.85rem,3.8vw,2.95rem); line-height:1.55; letter-spacing:.05em; margin:0 0 18px}
+.hero h1 .l2{white-space:nowrap}
+.hero h1 .soft{color:var(--orange-d)}
+.hero .lead{color:var(--ink2); font-size:14.5px; margin:0 0 26px; max-width:500px}
+.hero-cta{display:flex; flex-wrap:wrap; gap:12px; margin-bottom:20px}
+.hero-notes{display:flex; flex-wrap:wrap; gap:8px}
+.hero-notes span{font-size:11.5px; font-weight:700; color:var(--ink2); background:var(--paper); border:1px dashed #dcc6a8; padding:5px 12px; border-radius:999px}
+.hero-scene{position:relative; background:var(--paper); border:1px solid var(--line); border-radius:30px; padding:14px 14px 0; box-shadow:var(--shadow); transform:rotate(1deg)}
+.hero-scene-inner{position:relative; border-radius:22px; overflow:hidden; background:linear-gradient(180deg,#fdeedd 0%, #fbf3e4 60%, #f4e6d2 100%); padding:26px 20px 0; min-height:420px}
+.hero-window{position:absolute; left:24px; top:20px; width:170px; height:190px; border-radius:90px 90px 12px 12px; background:linear-gradient(180deg,#dbeef2,#f6efd9); border:10px solid #fff8ec; box-shadow:0 8px 20px -12px rgba(74,52,35,.35); overflow:hidden}
+.hero-window::before{content:""; position:absolute; left:50%; top:0; bottom:0; width:8px; margin-left:-4px; background:#fff8ec}
+.hero-window::after{content:""; position:absolute; left:0; right:0; top:52%; height:8px; background:#fff8ec}
+.hero-sun{position:absolute; width:40px; height:40px; border-radius:50%; background:#f7c96e; right:20px; top:28px; opacity:.9}
+.hero-plant{position:absolute; left:22px; bottom:0; width:120px; height:150px; pointer-events:none}
+.hero-cat{position:relative; margin:120px auto 0; width:min(100%, 330px); z-index:2}
+.hero-cat svg{width:100%; height:auto; filter:drop-shadow(0 14px 14px rgba(74,52,35,.18))}
+.speech{position:absolute; right:10px; top:120px; background:#fff; border:2px solid var(--line); border-radius:18px; padding:8px 14px; font-family:var(--round); font-size:13px; font-weight:700; color:var(--ink); box-shadow:0 10px 18px -14px rgba(74,52,35,.4); z-index:3}
+.speech::after{content:""; position:absolute; left:22px; bottom:-9px; width:14px; height:14px; background:#fff; border-right:2px solid var(--line); border-bottom:2px solid var(--line); transform:rotate(45deg)}
+.hero-tape{position:absolute; left:50%; top:-14px; transform:translateX(-50%) rotate(-3deg); width:110px; height:28px; background:rgba(224,154,69,.42); border-left:2px dashed rgba(255,255,255,.65); border-right:2px dashed rgba(255,255,255,.65); z-index:5}
+.hero-badge{position:absolute; left:16px; bottom:16px; background:var(--olive); color:#fff; font-size:11px; font-weight:800; letter-spacing:.1em; padding:6px 12px; border-radius:999px; z-index:4}
+.paw-float{position:absolute; color:var(--orange); opacity:.35; z-index:1}
+.pf1{left:36%; top:24px; transform:rotate(18deg)}
+.pf2{right:26px; bottom:90px; transform:rotate(-22deg)}
+
+/* marquee */
+.marquee{background:var(--cream); border-top:1px dashed #dcc6a8; border-bottom:1px dashed #dcc6a8; padding:11px 0; overflow:hidden}
+.marquee-track{display:flex; gap:28px; width:max-content; white-space:nowrap; font-family:var(--round); font-size:12.5px; letter-spacing:.14em; font-weight:700; color:var(--ink2); animation:marq 30s linear infinite}
+.marquee-track i{font-style:normal; color:var(--orange)}
+@keyframes marq{from{transform:translateX(0)} to{transform:translateX(-50%)}}
+
+/* about */
+.about-grid{display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center; margin-bottom:34px}
+.about-copy h2{font-family:var(--round); font-weight:800; font-size:clamp(1.6rem,3.2vw,2.3rem); line-height:1.55; letter-spacing:.04em; margin:0 0 14px}
+.about-copy p{color:var(--ink2); font-size:14px; margin:0 0 14px}
+.about-note{background:var(--paper); border:1px dashed #dcc6a8; border-radius:18px; padding:16px 18px; font-size:12.5px; color:var(--ink2); line-height:1.85}
+.about-art{position:relative; background:var(--paper); border:1px solid var(--line); border-radius:26px; padding:22px; box-shadow:var(--shadow); transform:rotate(-1.2deg)}
+.about-art .big{font-family:var(--round); font-weight:800; font-size:clamp(1.5rem,3.1vw,2.45rem); line-height:1.45; letter-spacing:.04em}
+.about-art .big span{color:var(--orange-d)}
+.about-art p{font-size:12.5px; color:var(--ink2); margin:10px 0 0}
+.promise-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+.promise{background:var(--paper); border:1px solid var(--line); border-radius:22px; padding:24px 22px; position:relative; transition:transform .2s ease, box-shadow .2s ease}
+.promise:hover{transform:translateY(-4px); box-shadow:var(--shadow)}
+.promise .no{font-family:var(--round); font-size:13px; font-weight:800; color:var(--orange-d); letter-spacing:.14em}
+.promise h3{font-family:var(--round); font-size:18px; margin:6px 0 8px; letter-spacing:.03em}
+.promise p{margin:0; font-size:12.5px; color:var(--ink2); line-height:1.9}
+.promise .ico{position:absolute; right:18px; top:16px; width:44px; height:44px; border-radius:50%; background:var(--cream); display:grid; place-items:center; color:var(--orange-d)}
+
+/* cats */
+.cats{background:#fbf3e3; border-top:1px dashed #dcc6a8; border-bottom:1px dashed #dcc6a8}
+.cat-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+.cat-card{background:var(--paper); border:1px solid var(--line); border-radius:22px; overflow:hidden; display:flex; flex-direction:column; transition:transform .2s ease, box-shadow .2s ease}
+.cat-card:hover{transform:translateY(-4px) rotate(-.4deg); box-shadow:var(--shadow)}
+.cat-art{position:relative; height:220px; display:flex; align-items:flex-end; justify-content:center; overflow:hidden}
+.cat-art svg{width:72%; height:auto; transition:transform .3s ease; filter:drop-shadow(0 10px 10px rgba(74,52,35,.16))}
+.cat-card:hover .cat-art svg{transform:translateY(-5px) scale(1.03)}
+.cat-no{position:absolute; left:12px; top:10px; font-family:var(--round); font-size:22px; font-weight:800; color:rgba(74,52,35,.22); line-height:1}
+.cat-status{position:absolute; right:12px; top:12px; background:#fff; border:1px solid var(--line); border-radius:999px; font-size:10px; font-weight:800; letter-spacing:.08em; padding:4px 10px; color:var(--olive-d)}
+.cat-info{padding:16px 18px 18px; display:flex; flex-direction:column; flex:1}
+.cat-meta{font-size:10.5px; color:var(--muted); letter-spacing:.08em; font-weight:700}
+.cat-info h3{font-family:var(--round); font-size:22px; margin:2px 0 0; letter-spacing:.06em; display:flex; align-items:baseline; gap:8px}
+.cat-info h3 small{font-family:var(--sans); font-size:9.5px; letter-spacing:.2em; color:var(--muted); font-weight:700}
+.cat-tags{display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 10px}
+.cat-tags li{font-size:10.5px; background:var(--cream); border-radius:999px; padding:3px 10px; color:var(--ink2); font-weight:700}
+.cat-story{font-size:12.5px; color:var(--ink2); margin:0 0 14px; line-height:1.85; flex:1}
+.want-btn{border:2px solid var(--pink); background:#fff; color:var(--orange-d); border-radius:999px; padding:9px 16px; font-family:var(--round); font-size:13px; font-weight:800; letter-spacing:.04em; transition:all .18s ease; display:inline-flex; align-items:center; justify-content:center; gap:8px}
+.want-btn:hover{border-color:var(--orange); transform:translateY(-2px)}
+.want-btn.is-want{background:var(--orange); border-color:var(--orange); color:#fff}
+.cat-note{text-align:center; font-size:11.5px; color:var(--muted); margin:18px 0 0}
+
+/* flow */
+.flow-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:14px}
+.step{position:relative; background:var(--paper); border:1px solid var(--line); border-radius:22px; padding:24px 18px 20px; text-align:center}
+.step-no{display:inline-grid; place-items:center; width:44px; height:44px; border-radius:50%; background:var(--orange); color:#fff; font-family:var(--round); font-size:18px; font-weight:800; margin-bottom:10px; box-shadow:0 3px 0 var(--orange-d)}
+.step b{display:block; font-family:var(--round); font-size:15px; margin-bottom:4px; letter-spacing:.03em}
+.step span{display:block; font-size:12px; color:var(--ink2); line-height:1.8}
+.step:not(:last-child)::after{content:"→"; position:absolute; right:-12px; top:50%; transform:translateY(-50%); color:var(--orange); font-weight:900; z-index:1}
+.flow-note{text-align:center; font-size:12px; color:var(--ink2); margin:18px 0 0}
+
+/* guide */
+.guide{background:#fbf3e3; border-top:1px dashed #dcc6a8; border-bottom:1px dashed #dcc6a8}
+.guide-grid{display:grid; grid-template-columns:1fr 1fr; gap:22px; align-items:start}
+.guide-card{background:var(--paper); border:1px solid var(--line); border-radius:24px; padding:26px 24px; box-shadow:0 14px 30px -24px rgba(74,52,35,.4)}
+.guide-card h3{font-family:var(--round); font-size:19px; margin:0 0 14px; letter-spacing:.04em; display:flex; align-items:center; gap:10px}
+.guide-card h3 i{font-style:normal; color:var(--orange-d)}
+.price-table{width:100%; border-collapse:collapse}
+.price-table th,.price-table td{padding:11px 4px; border-bottom:1px dashed var(--line); font-size:13px; text-align:left}
+.price-table th{font-weight:700; color:var(--ink)}
+.price-table td:last-child{text-align:right; font-family:var(--round); font-weight:800; color:var(--orange-d); white-space:nowrap}
+.price-table tr:last-child th,.price-table tr:last-child td{border-bottom:0}
+.price-table small{display:block; font-weight:400; font-size:11px; color:var(--muted); font-family:var(--sans)}
+.info-list{display:grid; gap:0}
+.info-list div{display:grid; grid-template-columns:84px 1fr; gap:12px; padding:11px 0; border-bottom:1px dashed var(--line); font-size:13px}
+.info-list div:last-child{border-bottom:0}
+.info-list dt{font-weight:700; color:var(--olive-d); font-size:12px; letter-spacing:.06em; padding-top:2px}
+.info-list dd{margin:0; color:var(--ink2)}
+.info-list dd small{display:block; font-size:11px; color:var(--muted)}
+.map-strip{margin-top:14px; border-radius:16px; overflow:hidden; border:1px solid var(--line); background:#e8f0e0; position:relative; height:150px}
+.map-strip::before{content:""; position:absolute; inset:0; background-image:linear-gradient(rgba(255,255,255,.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.5) 1px, transparent 1px); background-size:34px 34px; transform:rotate(-8deg) scale(1.2)}
+.map-pin{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); background:var(--orange); color:#fff; font-size:11.5px; font-weight:800; padding:6px 12px; border-radius:999px; box-shadow:0 0 0 6px rgba(224,154,69,.2); white-space:nowrap}
+.map-link{display:inline-block; margin-top:12px; font-size:12px; font-weight:700; color:var(--olive-d); border-bottom:1px solid rgba(94,122,73,.45); padding-bottom:2px}
+.rules{display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 0}
+.rules li{font-size:11.5px; background:var(--cream); border-radius:999px; padding:5px 12px; color:var(--ink2); font-weight:600}
+
+/* faq */
+.faq{max-width:780px; margin-inline:auto; display:grid; gap:10px}
+.faq details{background:var(--paper); border:1px solid var(--line); border-radius:16px; padding:0 18px}
+.faq summary{cursor:pointer; list-style:none; position:relative; padding:17px 30px 17px 34px; font-size:13.5px; font-weight:700}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"Q"; position:absolute; left:0; top:16px; width:24px; height:24px; border-radius:50%; background:var(--orange); color:#fff; font-family:var(--round); font-size:13px; font-weight:800; display:grid; place-items:center}
+.faq summary::after{content:"+"; position:absolute; right:2px; top:50%; transform:translateY(-50%); color:var(--orange-d); font-size:20px; font-weight:800}
+.faq details[open] summary::after{content:"−"}
+.faq .a{margin:0; padding:0 0 16px 34px; font-size:12.5px; color:var(--ink2); line-height:1.9; border-top:1px dashed var(--line); padding-top:12px}
+.faq .a::before{content:"A. "; color:var(--olive-d); font-weight:800; font-family:var(--round)}
+
+/* contact */
+.contact{background:linear-gradient(170deg,#fdf1df,#f7e9d6 60%, #fbf3e3)}
+.contact-grid{display:grid; grid-template-columns:.9fr 1.1fr; gap:34px; align-items:start}
+.contact-copy h2{font-family:var(--round); font-weight:800; font-size:clamp(1.8rem,3.8vw,2.7rem); line-height:1.5; letter-spacing:.04em; margin:10px 0 14px}
+.contact-copy p{color:var(--ink2); font-size:13.5px; margin:0 0 14px}
+.contact-points{display:grid; gap:8px; margin:0 0 18px}
+.contact-points li{font-size:12.5px; font-weight:700; color:var(--ink2); display:flex; gap:8px}
+.contact-points li::before{content:"🐾"; color:var(--orange)}
+.fav-note{background:var(--paper); border:1px dashed #dcc6a8; border-radius:16px; padding:12px 16px; font-size:12px; color:var(--ink2)}
+.fav-note b{color:var(--orange-d)}
+.contact-form{background:var(--paper); border:1px solid var(--line); border-radius:24px; padding:26px 24px 22px; box-shadow:var(--shadow)}
+.contact-form h3{font-family:var(--round); font-size:19px; margin:0 0 4px; letter-spacing:.04em}
+.contact-form .fnote{font-size:11px; color:var(--muted); margin:0 0 16px}
+.f-row{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+.field{margin-bottom:13px}
+.field label{display:block; font-size:11.5px; font-weight:700; margin-bottom:4px; color:var(--ink2)}
+.field label em{font-style:normal; color:var(--orange-d); font-size:10px; margin-left:4px}
+.field input,.field select,.field textarea{width:100%; border:1.5px solid var(--line); border-radius:12px; padding:11px 13px; font-family:inherit; font-size:13.5px; color:var(--ink); background:#fffdf8; outline:0; transition:border-color .15s ease, box-shadow .15s ease}
+.field textarea{resize:vertical; min-height:70px}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--orange); box-shadow:0 0 0 3px rgba(224,154,69,.18)}
+.field input.invalid,.field select.invalid,.field textarea.invalid{border-color:#cf5c5c}
+.field .err{display:none; margin:4px 0 0; font-size:11px; color:#bf4444}
+.field .err.show{display:block}
+.slotbox{background:#fbf4e6; border:1px dashed #dcc6a8; border-radius:14px; padding:11px 12px; margin-bottom:13px}
+.slotbox p{margin:0 0 7px; font-size:11px; font-weight:700; color:var(--ink2)}
+.day-row,.time-row{display:flex; flex-wrap:wrap; gap:6px}
+.day-row{margin-bottom:8px}
+.day-btn{border:1px solid var(--line); background:#fff; border-radius:10px; padding:5px 9px; font-size:11px; font-weight:700; color:var(--ink2); text-align:center; line-height:1.35}
+.day-btn small{display:block; font-size:9px; color:var(--muted); font-weight:600}
+.day-btn.is-active{background:var(--olive); border-color:var(--olive); color:#fff}
+.day-btn.is-active small{color:rgba(255,255,255,.85)}
+.time-btn{border:1px solid var(--line); background:#fff; border-radius:999px; padding:4px 11px; font-size:11.5px; font-weight:700; color:var(--ink2)}
+.time-btn:hover{border-color:var(--orange); color:var(--orange-d)}
+.time-btn.is-active{background:var(--orange); border-color:var(--orange); color:#fff}
+.form-success{display:none}
+.form-success.show{display:block}
+.form-success .ok{width:52px; height:52px; border-radius:50%; background:var(--olive); color:#fff; display:grid; place-items:center; font-size:24px; font-weight:900; margin-bottom:12px}
+.form-success h4{font-family:var(--round); font-size:20px; margin:0 0 6px}
+.form-success p{font-size:12.5px; color:var(--ink2); margin:0 0 10px}
+.form-success button{border:1.5px solid var(--line); background:#fff; border-radius:999px; padding:9px 18px; font-size:12px; font-weight:700; margin-top:4px}
+
+/* mobile cta */
+.mobile-cta{display:none; position:fixed; left:10px; right:10px; bottom:10px; z-index:80; background:var(--orange); color:#fff; text-align:center; font-family:var(--round); font-weight:800; padding:13px; border-radius:999px; font-size:14px; box-shadow:0 6px 0 var(--orange-d), 0 16px 28px -14px rgba(196,123,42,.6)}
+.mobile-cta small{font-family:var(--sans); font-size:10.5px; background:rgba(0,0,0,.1); border-radius:999px; padding:2px 8px; margin-left:6px}
+
+/* footer */
+.foot{background:var(--ink); color:#f7ecdf; padding:42px 0 22px}
+.foot-top{display:flex; flex-wrap:wrap; justify-content:space-between; gap:22px; padding-bottom:22px; border-bottom:1px solid rgba(247,236,223,.16)}
+.foot .logo-name{color:#fff}
+.foot .logo-name small{color:rgba(247,236,223,.55)}
+.foot p{font-size:11.5px; color:rgba(247,236,223,.62); margin:10px 0 0; line-height:1.8}
+.foot-nav{display:flex; flex-wrap:wrap; gap:8px 20px; font-size:11.5px; align-items:flex-start}
+.foot-nav a{color:rgba(247,236,223,.78)}
+.foot-nav a:hover{color:#fff}
+.foot-bottom{display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; padding-top:14px; font-size:10.5px; color:rgba(247,236,223,.45)}
+
+/* toast */
+.toast{position:fixed; left:50%; bottom:24px; transform:translate(-50%,16px); background:var(--ink); color:#fff; padding:10px 18px; border-radius:999px; font-size:12px; opacity:0; pointer-events:none; transition:all .28s ease; z-index:120; white-space:nowrap}
+.toast.show{opacity:1; transform:translate(-50%,0)}
+
+/* responsive */
+@media (max-width:960px){
+  .hero-grid{grid-template-columns:1fr; gap:26px}
+  .hero-scene{max-width:520px; margin-inline:auto; width:100%}
+  .about-grid{grid-template-columns:1fr; gap:22px}
+  .promise-grid{grid-template-columns:1fr}
+  .cat-grid{grid-template-columns:repeat(2,1fr)}
+  .flow-grid{grid-template-columns:repeat(2,1fr)}
+  .flow-grid .step:nth-child(2)::after{display:none}
+  .guide-grid{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .menu-btn{display:block}
+  .head nav{position:fixed; top:66px; left:0; right:0; display:none; flex-direction:column; align-items:stretch; gap:0; background:var(--paper); border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:8px 22px 14px; z-index:60}
+  .head nav.open{display:flex}
+  .head nav a{padding:12px 2px; border-bottom:1px solid var(--line); font-size:13.5px}
+  .head nav a:last-child{border-bottom:0}
+  .head .nav-cta{text-align:center}
+  .mobile-cta{display:block}
+  body{padding-bottom:72px}
+  .section{padding:62px 0}
+  .cat-grid{grid-template-columns:1fr}
+  .flow-grid{grid-template-columns:1fr}
+  .step:not(:last-child)::after{display:none}
+  .f-row{grid-template-columns:1fr; gap:0}
+  .hero h1{font-size:1.7rem}
+  .hero-cta{flex-direction:column}
+  .hero-cta .btn{width:100%}
+  .hero-window{width:130px; height:150px}
+  .hero-cat{width:260px; margin-top:100px}
+  .speech{top:96px; right:4px; font-size:12px}
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:.001ms !important; transition-duration:.001ms !important; animation-iteration-count:1 !important}
+  html{scroll-behavior:auto}
+  html.js .reveal{opacity:1; transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="head" id="head">
+  <div class="wrap head-inner">
+    <a class="logo" href="#top" aria-label="保護猫カフェ こむぎ トップ">
+      <span class="logo-mark" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 40 40" fill="#fff"><circle cx="20" cy="25" r="8"/><circle cx="9.5" cy="16" r="4.5"/><circle cx="15.5" cy="9.5" r="4.5"/><circle cx="24.5" cy="9.5" r="4.5"/><circle cx="30.5" cy="16" r="4.5"/></svg>
+      </span>
+      <span class="logo-name">保護猫カフェ こむぎ<small>KOMUGI CAT CAFE</small></span>
+    </a>
+    <nav id="nav" aria-label="メインナビゲーション">
+      <a href="#about">こむぎについて</a>
+      <a href="#cats">猫たち</a>
+      <a href="#flow">里親になるまで</a>
+      <a href="#guide">ご利用案内</a>
+      <a href="#faq">よくある質問</a>
+      <a class="nav-cta" href="#contact">ご来店予約</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="メニュー" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">2027 SPRING OPEN — 東京・谷中</p>
+      <h1>保護猫と、<br><span class="l2"><span class="soft">ちいさな家族</span>になろう。</span></h1>
+      <p class="lead">こむぎは、保護猫たちと人がゆっくり出会えるカフェ。一杯のコーヒーから、新しい家族の縁がはじまります。まずは、会いに来てください。</p>
+      <div class="hero-cta">
+        <a class="btn btn-orange" href="#contact">保護猫に会いにいく <small>ご来店予約</small></a>
+        <a class="btn btn-line" href="#cats">猫たちを見る</a>
+      </div>
+      <div class="hero-notes">
+        <span>完全予約優先</span><span>1時間 ¥1,500〜</span><span>里親相談 無料</span><span>猫グッズ販売あり</span>
+      </div>
+    </div>
+    <div class="hero-scene reveal">
+      <span class="hero-tape" aria-hidden="true"></span>
+      <div class="hero-scene-inner">
+        <div class="hero-window" aria-hidden="true"><span class="hero-sun"></span></div>
+        <svg class="hero-plant" viewBox="0 0 120 150" aria-hidden="true">
+          <path d="M60 150 V70" stroke="#83a066" stroke-width="6" stroke-linecap="round"/>
+          <path d="M60 96 C30 86 18 62 26 40 C48 46 62 68 60 96Z" fill="#9bb77f"/>
+          <path d="M60 86 C88 76 102 54 96 30 C72 36 60 58 60 86Z" fill="#83a066"/>
+          <path d="M60 116 C38 116 22 104 16 88 C38 84 56 96 60 116Z" fill="#b2c999"/>
+          <rect x="34" y="120" width="52" height="30" rx="8" fill="#e0a86a"/>
+        </svg>
+        <div class="speech">会いに来てにゃ</div>
+        <div class="hero-cat" id="heroCat" aria-hidden="true"></div>
+        <span class="hero-badge">里親募集中</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>保護猫カフェ こむぎ</span><i>🐾</i><span>猫たちと、ゆっくり出会う場所</span><i>🐾</i><span>里親相談 無料</span><i>🐾</i><span>2027年春 谷中オープン</span><i>🐾</i><span>完全予約優先</span><i>🐾</i>
+    <span>保護猫カフェ こむぎ</span><i>🐾</i><span>猫たちと、ゆっくり出会う場所</span><i>🐾</i><span>里親相談 無料</span><i>🐾</i><span>2027年春 谷中オープン</span><i>🐾</i><span>完全予約優先</span><i>🐾</i>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-copy reveal">
+        <p class="eyebrow">ABOUT KOMUGI</p>
+        <h2>保護猫カフェって、<br>どんな場所？</h2>
+        <p>保護猫カフェ「こむぎ」は、保護猫たちと人がゆっくり出会える場所です。フードの香りと、日だまりと、のんびりした猫たち。ここで過ごす時間が、だれかの「家族になりたい」につながったら嬉しい。</p>
+        <p>猫を飼うのがはじめての方も、ペット不可のおうちに住んでいる方も。里親になる・ならないに関わらず、まずは猫たちに会いに来てください。</p>
+        <div class="about-note">こむぎの猫たちは、保護団体から引き継いだ子たちです。ワクチン・健康チェック済み。里親さんとの出会いを、スタッフがゆっくりお手伝いします。</div>
+      </div>
+      <div class="about-art reveal" style="--d:.08s">
+        <div class="big">1杯のコーヒーから、<br><span>命のバトン</span>がつながる。</div>
+        <p>保護猫活動のことを知ってもらうことも、こむぎの大切な役目。猫たちの性格や生活のことをスタッフまで何でも聞いてくださいね。</p>
+        <svg viewBox="0 0 460 130" style="margin-top:10px" aria-hidden="true">
+          <defs>
+            <linearGradient id="cupg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1c074"/><stop offset="1" stop-color="#e09a45"/></linearGradient>
+          </defs>
+          <circle cx="86" cy="66" r="46" fill="#f7ddd2"/>
+          <path d="M64 58 h44 v22 a22 22 0 01-44 0z" fill="url(#cupg)"/>
+          <path d="M108 64 h8 a10 10 0 010 20 h-8" fill="none" stroke="#c47b2a" stroke-width="5"/>
+          <path d="M74 44 q4 -8 0 -14 M88 44 q4 -8 0 -14 M102 44 q4 -8 0 -14" fill="none" stroke="#c47b2a" stroke-width="3.4" stroke-linecap="round" opacity=".55"/>
+          <path d="M160 66 h220" stroke="#e6d3b8" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
+          
+          <g fill="#e09a45"><ellipse cx="190" cy="60" rx="6" ry="5"/><ellipse cx="300" cy="72" rx="6" ry="5"/><ellipse cx="380" cy="62" rx="6" ry="5"/></g>
+          <g fill="#83a066"><ellipse cx="230" cy="72" rx="6" ry="5"/><ellipse cx="336" cy="58" rx="6" ry="5"/></g>
+        </svg>
+      </div>
+    </div>
+    <div class="promise-grid">
+      <article class="promise reveal">
+        <span class="no">01</span>
+        <span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.6-9.5-8.6C.8 9.1 3 6 6.3 6c2 0 3.6 1 5.7 3.1C14.1 7 15.7 6 17.7 6 21 6 23.2 9.1 21.5 12.4 19 16.4 12 21 12 21z"/></svg></span>
+        <h3>猫が主役の場所</h3>
+        <p>猫たちが安心して過ごせるよう、無理に抱っこはしません。猫のペースをいちばんに考えた環境づくりをしています。</p>
+      </article>
+      <article class="promise reveal" style="--d:.06s">
+        <span class="no">02</span>
+        <span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.6-9.5-8.6C.8 9.1 3 6 6.3 6c2 0 3.6 1 5.7 3.1C14.1 7 15.7 6 17.7 6 21 6 23.2 9.1 21.5 12.4 19 16.4 12 21 12 21z"/><path d="M9 12l2 2 4-4"/></svg></span>
+        <h3>里親さんとの出会い</h3>
+        <p>「この子と暮らしたい」と思ったら、里親相談へ。スタッフが生活環境や相性を一緒に確認し、トライアルまでサポートします。</p>
+      </article>
+      <article class="promise reveal" style="--d:.12s">
+        <span class="no">03</span>
+        <span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg></span>
+        <h3>保護活動を楽しく知る</h3>
+        <p>保護猫たちの背景や、これからの暮らしに必要なことを、お茶でも飲みながら気軽に学べます。知ることから、はじめる。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CATS -->
+<section class="section cats" id="cats">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">OUR CATS</p>
+      <h2>猫たちの紹介</h2>
+      <p>こむぎで暮らす、里親募集中の6匹。気になる子に「会いたい♡」を押すと、予約フォームにメモしておけます。</p>
+    </div>
+    <div class="cat-grid" id="catGrid"></div>
+    <p class="cat-note">※猫たちの名前・年齢・性格はデモ用の架空のものです。</p>
+  </div>
+</section>
+
+<!-- FLOW -->
+<section class="section" id="flow">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">HOW TO ADOPT</p>
+      <h2>里親になるまで</h2>
+      <p>「会いたい」と思ったら、そこからはスタッフと一緒に。急かすことはありません、ゆっくり進めましょう。</p>
+    </div>
+    <div class="flow-grid">
+      <article class="step reveal"><span class="step-no">1</span><b>ご来店・出会う</b><span>予約フォームから来店を予約。猫たちとゆっくり過ごします。</span></article>
+      <article class="step reveal" style="--d:.05s"><span class="step-no">2</span><b>里親相談</b><span>暮らし方や環境について、スタッフが丁寧にヒアリング。</span></article>
+      <article class="step reveal" style="--d:.1s"><span class="step-no">3</span><b>トライアル</b><span>相性を確かめるため、1〜2週間のお試し期間を設けます。</span></article>
+      <article class="step reveal" style="--d:.15s"><span class="step-no">4</span><b>里親さんへ</b><span>正式譲渡。その後も何かあればいつでも相談できます。</span></article>
+    </div>
+    <p class="flow-note">※里親になることを無理におすすめすることはありません。「猫を飼うのは初めて」という方にも寄り添います。</p>
+  </div>
+</section>
+
+<!-- GUIDE -->
+<section class="section guide" id="guide">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">INFO</p>
+      <h2>ご利用案内</h2>
+      <p>はじめての方も安心してご来店いただけるように。料金やアクセスをご確認ください。</p>
+    </div>
+    <div class="guide-grid">
+      <div class="guide-card reveal">
+        <h3><i>🐾</i>料金メニュー</h3>
+        <table class="price-table">
+          <tr><th>1時間（ドリンク付き）<small>入店料＋ドリンク</small></th><td>¥1,500</td></tr>
+          <tr><th>延長 30分<small>1時間利用の方のみ</small></th><td>¥600</td></tr>
+          <tr><th>平日フリータイム<small>平日 16:00〜20:00</small></th><td>¥2,500</td></tr>
+          <tr><th>キッズ（小学生以下）<small>大人1名につき2名まで</small></th><td>¥800</td></tr>
+          <tr><th>里親相談<small>ご来店・オンラインどちらも</small></th><td>¥0</td></tr>
+        </table>
+        <ul class="rules">
+          <li>予約優先</li><li>猫おやつ ¥150</li><li>グッズ販売あり</li><li>現金・QR決済OK</li>
+        </ul>
+      </div>
+      <div class="guide-card reveal" style="--d:.08s">
+        <h3><i>🏠</i>営業時間・アクセス</h3>
+        <dl class="info-list">
+          <div><dt>営業時間</dt><dd>11:00〜20:00（L.O. 19:30）<small>混雑状況により変動あり</small></dd></div>
+          <div><dt>定休日</dt><dd>火曜日<small>祝日の場合は営業、翌日休み</small></dd></div>
+          <div><dt>住所</dt><dd>〒110-0001 東京都台東区谷中3-8-10 こむぎビル1F<small>※デモ用の架空住所です</small></dd></div>
+          <div><dt>アクセス</dt><dd>東京メトロ千代田線「千駄木」駅 徒歩5分<small>JR「日暮里」駅 徒歩10分</small></dd></div>
+          <div><dt>席数</dt><dd>カウンター・お座敷 約12席</dd></div>
+        </dl>
+        <div class="map-strip" aria-hidden="true"><span class="map-pin">こむぎ（谷中）</span></div>
+        <a class="map-link" href="https://www.google.com/maps/search/%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8F%B0%E6%9D%B1%E5%8C%BA%E8%B0%B7%E4%B8%AD" target="_blank" rel="noopener">Googleマップで見る →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">FAQ</p>
+      <h2>よくある質問</h2>
+    </div>
+    <div class="faq reveal">
+      <details><summary>予約なしでも入れますか？</summary><p class="a">予約優先のため、満席の場合はお待ちいただいたり入れないことがあります。公式の予約フォームからご来店予約をおすすめします。</p></details>
+      <details><summary>子どもを連れて行っても大丈夫ですか？</summary><p class="a">はい、小学生以下のお子さまもご来店いただけます。猫を驚かせないよう、走らない・大きな声を出さないなどのルールにご協力をお願いしています。</p></details>
+      <details><summary>猫アレルギーが心配です。</summary><p class="a">空気清浄機を設置し、こまめに清掃していますが、完全にアレルゲンをゼロにすることはできません。症状が気になる方は事前にご相談ください。</p></details>
+      <details><summary>里親相談だけでも大丈夫ですか？</summary><p class="a">もちろんです。見学だけ、相談だけでも歓迎します。その場で決める必要はありませんので、気軽にお声がけください。</p></details>
+      <details><summary>猫と写真を撮ってもいいですか？</summary><p class="a">フラッシュは猫たちが驚くためNGです。フラッシュなし・猫の負担にならない範囲でお楽しみください。</p></details>
+      <details><summary>里親になるつもりはなくても利用できますか？</summary><p class="a">はい、もちろん。猫たちと過ごす時間を楽しんでいただき、保護活動を知っていただくだけでも大歓迎です。</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section contact" id="contact">
+  <div class="wrap contact-grid">
+    <div class="contact-copy reveal">
+      <p class="eyebrow">RESERVATION / CONTACT</p>
+      <h2>まずは、<br>会いに来てください。</h2>
+      <p>ご来店予約や里親相談はこちらから。猫たちのペースを大切にしていますので、お知らせいただけるとスムーズです。</p>
+      <ul class="contact-points">
+        <li>完全予約優先・当日空き枠も案内可能</li>
+        <li>「会いたい猫」をチェックして教えてね</li>
+        <li>里親相談はご来店・オンラインどちらも無料</li>
+      </ul>
+      <div class="fav-note">会いたい猫メモ：<b id="favText">まだいません</b></div>
+    </div>
+
+    <div class="contact-form reveal" style="--d:.06s">
+      <form id="reserveForm" novalidate>
+        <h3>ご来店予約・お問い合わせ</h3>
+        <p class="fnote">下記の枠から選ぶと「ご希望日時」に自動で入ります。</p>
+
+        <div class="slotbox">
+          <p>空き枠から選ぶ（デモ表示）</p>
+          <div class="day-row" id="cfDayRow" role="group" aria-label="日付を選ぶ"></div>
+          <div class="time-row" id="cfTimeRow" role="group" aria-label="時間を選ぶ"></div>
+        </div>
+
+        <div class="field">
+          <label for="cfDate">ご希望日時 <em>必須</em></label>
+          <input type="text" id="cfDate" name="date" placeholder="例：12/20（土） 15:00" autocomplete="off">
+          <p class="err" data-for="date"></p>
+        </div>
+        <div class="f-row">
+          <div class="field">
+            <label for="cfName">お名前 <em>必須</em></label>
+            <input type="text" id="cfName" name="name" placeholder="山田 花子" autocomplete="name">
+            <p class="err" data-for="name"></p>
+          </div>
+          <div class="field">
+            <label for="cfTel">電話番号</label>
+            <input type="tel" id="cfTel" name="tel" placeholder="090-0000-0000" autocomplete="tel">
+          </div>
+        </div>
+        <div class="field">
+          <label for="cfEmail">メールアドレス <em>必須</em></label>
+          <input type="email" id="cfEmail" name="email" placeholder="example@email.com" autocomplete="email">
+          <p class="err" data-for="email"></p>
+        </div>
+        <div class="f-row">
+          <div class="field">
+            <label for="cfType">ご用件</label>
+            <select id="cfType" name="type">
+              <option>ご来店予約</option>
+              <option>里親相談（来店）</option>
+              <option>里親相談（オンライン）</option>
+              <option>会いたい猫の面会</option>
+              <option>その他のお問い合わせ</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cfCat">会いたい猫</label>
+            <input type="text" id="cfCat" name="cat" placeholder="例：こむぎ、むぎ">
+          </div>
+        </div>
+        <div class="field">
+          <label for="cfMsg">メッセージ</label>
+          <textarea id="cfMsg" name="msg" placeholder="例：猫を飼うのは初めてです。見学だけでも大丈夫ですか？"></textarea>
+        </div>
+        <button type="submit" class="btn btn-orange btn-block">この内容で予約する <small>里親相談 OK</small></button>
+      </form>
+
+      <div class="form-success" id="formSuccess">
+        <span class="ok" aria-hidden="true">✓</span>
+        <h4>ありがとうございます！</h4>
+        <p id="successMeta"></p>
+        <p>内容を確認のうえ、スタッフより2営業日以内にご連絡いたします。猫たちに会いに来ていただけるのを、楽しみにしています。<br><small>※このページはデモのため、実際には送信されません。</small></p>
+        <button type="button" id="resetBtn">もう一度予約する</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <a class="logo" href="#top" aria-label="こむぎ トップ">
+          <span class="logo-mark" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 40 40" fill="#fff"><circle cx="20" cy="25" r="8"/><circle cx="9.5" cy="16" r="4.5"/><circle cx="15.5" cy="9.5" r="4.5"/><circle cx="24.5" cy="9.5" r="4.5"/><circle cx="30.5" cy="16" r="4.5"/></svg>
+          </span>
+          <span class="logo-name">保護猫カフェ こむぎ<small>KOMUGI CAT CAFE</small></span>
+        </a>
+        <p>保護猫と、ちいさな家族になろう。<br>東京・谷中に2027年春オープン予定</p>
+      </div>
+      <nav class="foot-nav" aria-label="フッターナビ">
+        <a href="#about">こむぎについて</a>
+        <a href="#cats">猫たち</a>
+        <a href="#flow">里親になるまで</a>
+        <a href="#guide">ご利用案内</a>
+        <a href="#faq">よくある質問</a>
+        <a href="#contact">ご来店予約</a>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year"></span> 保護猫カフェ こむぎ — DEMO SITE</span>
+      <span>本ページはデザインデモです。店舗・料金・猫たちは架空の内容です。</span>
+    </div>
+  </div>
+</footer>
+
+<a class="mobile-cta" href="#contact">保護猫に会いにいく <small>ご来店予約</small></a>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  document.documentElement.classList.add('js');
+  var $ = function(s){ return document.querySelector(s); };
+  var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
+
+  /* ---------- cat art ---------- */
+  function catArt(c){
+    var hc = 'hc-' + c.id, bc = 'bc-' + c.id;
+    var p = c.pattern;
+    var body = '<ellipse cx="120" cy="162" rx="58" ry="54" fill="' + c.base + '"/>' +
+      '<g clip-path="url(#' + bc + ')">';
+    if (p === 'tabby'){
+      body += '<path d="M84 132 Q90 148 82 164 M98 122 Q102 140 94 158 M146 126 Q140 146 148 162" fill="none" stroke="' + c.dark + '" stroke-width="6" stroke-linecap="round" opacity=".55"/>';
+    } else if (p === 'calico'){
+      body += '<ellipse cx="150" cy="140" rx="34" ry="26" fill="' + c.orange + '" opacity=".95"/>';
+    } else if (p === 'tuxedo'){
+      body += '<ellipse cx="120" cy="160" rx="32" ry="42" fill="' + c.belly + '"/>';
+    }
+    body += '</g>';
+    body += '<ellipse cx="96" cy="208" rx="19" ry="11" fill="' + c.belly + '"/><ellipse cx="144" cy="208" rx="19" ry="11" fill="' + c.belly + '"/>';
+
+    var head = '<circle cx="120" cy="88" r="52" fill="' + c.base + '"/><g clip-path="url(#' + hc + ')">';
+    if (p === 'tabby'){
+      head += '<path d="M104 38 V60 M120 36 V62 M136 38 V60" stroke="' + c.dark + '" stroke-width="7" stroke-linecap="round" opacity=".55"/>';
+    } else if (p === 'calico'){
+      head += '<ellipse cx="152" cy="62" rx="34" ry="30" fill="' + c.orange + '" opacity=".95"/><ellipse cx="86" cy="70" rx="22" ry="18" fill="' + c.dark + '" opacity=".92"/>';
+    } else if (p === 'tuxedo'){
+      head += '<ellipse cx="120" cy="104" rx="25" ry="18" fill="' + c.belly + '"/>';
+    }
+    head += '</g>';
+
+    var ears = '<path d="M76 56 L68 14 L110 42 Z" fill="' + c.base + '"/><path d="M164 56 L172 14 L130 42 Z" fill="' + c.base + '"/>' +
+      '<path d="M82 50 L77 27 L100 42 Z" fill="#f3b5ad"/><path d="M158 50 L163 27 L140 42 Z" fill="#f3b5ad"/>';
+
+    var face = '<ellipse cx="99" cy="88" rx="8" ry="9.5" fill="' + c.eye + '"/><ellipse cx="141" cy="88" rx="8" ry="9.5" fill="' + c.eye + '"/>' +
+      '<circle cx="96" cy="84.5" r="2.6" fill="#fff"/><circle cx="138" cy="84.5" r="2.6" fill="#fff"/>' +
+      '<path d="M114 102 Q120 98 126 102 Q120 109 114 102 Z" fill="#d98a84"/>' +
+      '<path d="M120 107 Q112 116 104 110 M120 107 Q128 116 136 110" fill="none" stroke="#7b5a44" stroke-width="2.6" stroke-linecap="round"/>' +
+      '<path d="M84 96 L58 92 M84 105 L60 109 M156 96 L182 92 M156 105 L180 109" stroke="#8b6a4f" stroke-width="2" stroke-linecap="round" opacity=".5"/>' +
+      '<ellipse cx="86" cy="103" rx="9" ry="5" fill="#f6a79e" opacity=".45"/><ellipse cx="154" cy="103" rx="9" ry="5" fill="#f6a79e" opacity=".45"/>';
+
+    var tail = '<path d="M168 196 Q220 190 212 150 Q208 132 194 136" fill="none" stroke="' + (p === 'calico' ? c.orange : c.base) + '" stroke-width="15" stroke-linecap="round"/>';
+
+    return '<svg viewBox="0 0 240 240" role="img" aria-label="' + c.name + 'のイラスト">' +
+      '<defs><clipPath id="' + hc + '"><circle cx="120" cy="88" r="52"/></clipPath>' +
+      '<clipPath id="' + bc + '"><ellipse cx="120" cy="162" rx="58" ry="54"/></clipPath></defs>' +
+      tail + body + ears + head + face + '</svg>';
+  }
+
+  /* ---------- cats ---------- */
+  var CATS = [
+    {id:'komugi', name:'こむぎ', en:'KOMUGI', sex:'男の子', age:'2歳', status:'里親募集中', tag:'甘えん坊 / おやつ大好き',
+     story:'看板猫。人のひざの上で、すぐにゴロゴロいいはじめます。おやつを見せると目がキラキラ。', base:'#e9a55a', dark:'#c88740', belly:'#fbe7c8', eye:'#5a3b21', orange:'#e9a55a', pattern:'tabby', bg:'linear-gradient(160deg,#fdeedd,#f7dcc2)'},
+    {id:'mugi', name:'むぎ', en:'MUGI', sex:'女の子', age:'1歳', status:'里親募集中', tag:'マイペース / おしゃれさん',
+     story:'三毛猫の女の子。高いところから部屋を見渡すのが好き。気が向いたときに、そっと寄り添ってくれます。', base:'#fbf5eb', dark:'#3e3833', belly:'#ffffff', eye:'#6d8a4c', orange:'#e6a252', pattern:'calico', bg:'linear-gradient(160deg,#f6efe1,#ecdfc8)'},
+    {id:'sora', name:'そら', en:'SORA', sex:'男の子', age:'3歳', status:'里親募集中', tag:'のんびり / 日だまり好き',
+     story:'日だまりを見つけるのが天才的。おっとりしていて、穏やかな時間を一緒に過ごしたい方におすすめ。', base:'#a6abb0', dark:'#7e858c', belly:'#e3e7ea', eye:'#c9a83a', orange:'#a6abb0', pattern:'tabby', bg:'linear-gradient(160deg,#e8eef2,#d5dde4)'},
+    {id:'kohaku', name:'こはく', en:'KOHAKU', sex:'女の子', age:'1歳', status:'里親募集中', tag:'好奇心いっぱい / 遊び好き',
+     story:'黒猫の元気っ子。レーザーポインターや羽根じゃらしが大好き。遊んでくれる人を、いつでも待っています。', base:'#3d3837', dark:'#2a2625', belly:'#4a4442', eye:'#f0c24a', orange:'#3d3837', pattern:'solid', bg:'linear-gradient(160deg,#efe7dc,#e0d2bf)'},
+    {id:'yuki', name:'ゆき', en:'YUKI', sex:'女の子', age:'4歳', status:'里親募集中', tag:'控えめ / 甘えたい',
+     story:'白猫の女の子。はじめは少し人見知りですが、慣れるとスリスリ甘えてくれます。静かな時間を一緒に。', base:'#fbf8f1', dark:'#e3dacd', belly:'#ffffff', eye:'#6fa8c9', orange:'#fbf8f1', pattern:'solid', bg:'linear-gradient(160deg,#fbf5ea,#f0e5d3)'},
+    {id:'hachi', name:'はち', en:'HACHI', sex:'男の子', age:'2歳', status:'里親募集中', tag:'食いしん坊 / 甘えん坊',
+     story:'ハチワレの男の子。ごはんの時間に一番うるさい食いしん坊。でも、スキンシップはだれよりも多め。', base:'#403c42', dark:'#2a272b', belly:'#fbf7f0', eye:'#e8c04a', orange:'#403c42', pattern:'tuxedo', bg:'linear-gradient(160deg,#ede7e0,#dcd2c8)'}
+  ];
+
+  $('#catGrid').innerHTML = CATS.map(function(c, i){
+    return '<article class="cat-card reveal" style="--d:' + (i % 3) * 0.05 + 's">' +
+      '<div class="cat-art" style="background:' + c.bg + '">' +
+        '<span class="cat-no">0' + (i + 1) + '</span>' +
+        '<span class="cat-status">' + c.status + '</span>' +
+        catArt(c) +
+      '</div>' +
+      '<div class="cat-info">' +
+        '<span class="cat-meta">' + c.sex + '・' + c.age + '</span>' +
+        '<h3>' + c.name + '<small>' + c.en + '</small></h3>' +
+        '<ul class="cat-tags">' + c.tag.split(' / ').map(function(t){ return '<li>' + t + '</li>'; }).join('') + '</ul>' +
+        '<p class="cat-story">' + c.story + '</p>' +
+        '<button type="button" class="want-btn" data-want="' + c.name + '" aria-pressed="false">会いたい ♡</button>' +
+      '</div>' +
+    '</article>';
+  }).join('');
+
+  $('#heroCat').innerHTML = catArt(CATS[0]);
+
+  /* ---------- header / menu ---------- */
+  var head = $('#head');
+  window.addEventListener('scroll', function(){ head.classList.toggle('scrolled', window.scrollY > 10); }, { passive:true });
+  var nav = $('#nav'), menuBtn = $('#menuBtn');
+  function closeMenu(){ nav.classList.remove('open'); menuBtn.classList.remove('open'); menuBtn.setAttribute('aria-expanded','false'); }
+  menuBtn.addEventListener('click', function(){
+    var on = nav.classList.toggle('open'); menuBtn.classList.toggle('open', on); menuBtn.setAttribute('aria-expanded', on ? 'true' : 'false');
+  });
+  nav.addEventListener('click', function(e){ if (e.target.closest('a')) closeMenu(); });
+  window.addEventListener('resize', function(){ if (window.innerWidth > 760) closeMenu(); });
+
+  /* ---------- reveal ---------- */
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { threshold:.1, rootMargin:'0px 0px -30px 0px' });
+    $$('.reveal').forEach(function(el){ io.observe(el); });
+  } else { $$('.reveal').forEach(function(el){ el.classList.add('in'); }); }
+
+  /* ---------- toast ---------- */
+  function toast(msg){
+    var t = $('#toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(toast._t); toast._t = setTimeout(function(){ t.classList.remove('show'); }, 2100);
+  }
+
+  /* ---------- "会いたい" list ---------- */
+  var want = [];
+  function updateWantUI(){
+    $$('.want-btn').forEach(function(b){
+      var on = want.indexOf(b.getAttribute('data-want')) >= 0;
+      b.classList.toggle('is-want', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.textContent = on ? '会いたいリストに追加済み ♥' : '会いたい ♡';
+    });
+    $('#favText').textContent = want.length ? want.join('、') : 'まだいません';
+    $('#cfCat').value = want.join('、');
+  }
+  document.addEventListener('click', function(e){
+    var btn = e.target.closest('[data-want]');
+    if (!btn) return;
+    var name = btn.getAttribute('data-want');
+    var i = want.indexOf(name);
+    if (i >= 0){ want.splice(i, 1); toast(name + ' を会いたいリストから外しました'); }
+    else { want.push(name); toast(name + ' を会いたいリストに追加しました ♡'); }
+    updateWantUI();
+  });
+
+  /* ---------- day/time picker ---------- */
+  var WEEK = ['日','月','火','水','木','金','土'];
+  var TIMES = ['11:00','13:00','15:00','17:00','19:00'];
+  var days = [];
+  var base = new Date();
+  var guard = 0;
+  while (days.length < 5 && guard < 14){
+    guard++;
+    var dt = new Date(base.getTime() + guard * 86400000);
+    if (dt.getDay() === 2) continue; /* 火曜定休 */
+    days.push({ label: (dt.getMonth()+1) + '/' + dt.getDate(), wd: WEEK[dt.getDay()], full: (dt.getMonth()+1) + '/' + dt.getDate() + '（' + WEEK[dt.getDay()] + '）' });
+  }
+  var activeDay = 0;
+  function renderSlots(){
+    var dr = $('#cfDayRow'); dr.innerHTML = '';
+    days.forEach(function(d, idx){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'day-btn' + (idx === activeDay ? ' is-active' : '');
+      b.innerHTML = d.label + '<small>' + d.wd + '</small>';
+      b.setAttribute('aria-label', d.full);
+      b.addEventListener('click', function(){ activeDay = idx; renderSlots(); });
+      dr.appendChild(b);
+    });
+    var tr = $('#cfTimeRow'); tr.innerHTML = '';
+    TIMES.forEach(function(t){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'time-btn'; b.textContent = t;
+      b.addEventListener('click', function(){
+        $$('#cfTimeRow .time-btn').forEach(function(x){ x.classList.remove('is-active'); });
+        b.classList.add('is-active');
+        var v = days[activeDay].full + ' ' + t;
+        $('#cfDate').value = v;
+        setErr('date', '');
+        toast('「' + v + '」を選択しました');
+      });
+      tr.appendChild(b);
+    });
+  }
+
+  /* ---------- form ---------- */
+  var form = $('#reserveForm');
+  function setErr(name, msg){
+    var input = form.querySelector('[name="' + name + '"]');
+    var err = form.querySelector('.err[data-for="' + name + '"]');
+    if (input) input.classList.toggle('invalid', !!msg);
+    if (err){ err.textContent = msg || ''; err.classList.toggle('show', !!msg); }
+  }
+  form.addEventListener('input', function(e){ var n = e.target.getAttribute('name'); if (n && n !== 'tel' && n !== 'cat' && n !== 'msg') setErr(n, ''); });
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var ok = true;
+    var date = form.elements['date'].value.trim(), name = form.elements['name'].value.trim(), email = form.elements['email'].value.trim();
+    var cat = form.elements['cat'].value.trim(), type = form.elements['type'].value, msg = form.elements['msg'].value.trim();
+    if (!date){ setErr('date', 'ご希望日時を選択またはご入力ください。'); ok = false; } else setErr('date', '');
+    if (!name){ setErr('name', 'お名前をご入力ください。'); ok = false; } else setErr('name', '');
+    if (!email){ setErr('email', 'メールアドレスをご入力ください。'); ok = false; }
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ setErr('email', 'メールアドレスの形式が正しくありません。'); ok = false; }
+    else setErr('email', '');
+    if (!ok) return;
+    $('#successMeta').textContent = 'ご予約内容：' + type + ' ／ ' + date + ' ／ ' + name + ' 様' + (cat ? '（会いたい猫：' + cat + '）' : '') + (msg ? '（' + msg + '）' : '');
+    form.style.display = 'none';
+    $('#formSuccess').classList.add('show');
+    toast('ご予約を受け付けました（デモ）');
+    $('#contact').scrollIntoView({ behavior:'smooth', block:'start' });
+  });
+  $('#resetBtn').addEventListener('click', function(){
+    form.reset();
+    want = []; updateWantUI();
+    $$('.err').forEach(function(el){ el.classList.remove('show'); el.textContent = ''; });
+    $$('.invalid').forEach(function(el){ el.classList.remove('invalid'); });
+    $$('#cfTimeRow .time-btn').forEach(function(x){ x.classList.remove('is-active'); });
+    $('#formSuccess').classList.remove('show');
+    form.style.display = '';
+    renderSlots();
+  });
+
+  $('#year').textContent = new Date().getFullYear();
+  renderSlots();
+  updateWantUI();
+})();
+</script>
+</body>
+</html>
